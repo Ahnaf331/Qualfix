@@ -1,0 +1,21 @@
+<odoo>
+    <record id="email_template_offer_letter" model="mail.template">
+        <field name="name">Offer Letter Template</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="email_from">${(object.user_id.email_formatted or 'hr@company.com')|safe}</field>
+        <field name="email_to">${object.email_from or ''}</field>
+        <field name="subject"><![CDATA[
+            Congratulations, <t t-esc="object.partner_name"/> — Your Offer for <t t-esc="object.job_id.name"/>
+        ]]></field>
+        <field name="body_html"><![CDATA[
+            <div t-name="employee_custom.email_template_offer_letter">
+                <p>Dear <t t-esc="object.partner_name"/>,</p>
+                <p>We are delighted to offer you the position of <b><t t-esc="object.job_id.name"/></b> at our company.</p>
+                <p>Your onboarding process will start once you confirm your acceptance of this offer.</p>
+                <p>Best regards,<br/>
+                <t t-esc="object.user_id.name"/><br/>
+                HR Department</p>
+            </div>
+        ]]></field>
+    </record>
+</odoo>

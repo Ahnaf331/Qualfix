@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_user" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.user</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//group" position="after">
+                <group string="User Account">
+                    <field name="user_login" placeholder="user@example.com"/>
+                    <field name="user_password" password="True"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Standalone Performance Review View -->
+    <record id="view_performance_review_list" model="ir.ui.view">
+        <field name="name">hr.employee.performance.review.list</field>
+        <field name="model">hr.employee.performance.review</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="review_date"/>
+                <field name="review_period"/>
+                <field name="year"/>
+                <field name="performance_rating"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_performance_review_form" model="ir.ui.view">
+        <field name="name">hr.employee.performance.review.form</field>
+        <field name="model">hr.employee.performance.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="review_date"/>
+                        <field name="review_period"/>
+                        <field name="year"/>
+                        <field name="reviewer_id"/>
+                        <field name="performance_rating"/>
+                    </group>
+                    <group>
+                        <field name="strengths"/>
+                        <field name="areas_for_improvement"/>
+                        <field name="goals_next_quarter"/>
+                        <field name="comments"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Standalone KPI Note View -->
+    <record id="view_kpi_note_list" model="ir.ui.view">
+        <field name="name">hr.employee.kpi.note.list</field>
+        <field name="model">hr.employee.kpi.note</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="manager_id"/>
+                <field name="kpi_category"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kpi_note_form" model="ir.ui.view">
+        <field name="name">hr.employee.kpi.note.form</field>
+        <field name="model">hr.employee.kpi.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="date"/>
+                        <field name="manager_id"/>
+                        <field name="kpi_category"/>
+                        <field name="follow_up_required"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_performance_review" model="ir.actions.act_window">
+        <field name="name">Performance Reviews</field>
+        <field name="res_model">hr.employee.performance.review</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_kpi_note" model="ir.actions.act_window">
+        <field name="name">KPI Notes</field>
+        <field name="res_model">hr.employee.kpi.note</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menu items -->
+    <menuitem id="menu_performance_review"
+              name="Performance Reviews"
+              parent="hr.menu_hr_root"
+              action="action_performance_review"
+              sequence="50"/>
+
+    <menuitem id="menu_kpi_note"
+              name="KPI Notes"
+              parent="hr.menu_hr_root"
+              action="action_kpi_note"
+              sequence="51"/>
+</odoo>

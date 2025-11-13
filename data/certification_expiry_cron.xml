@@ -1,0 +1,13 @@
+<odoo>
+    <record id="ir_cron_check_certification_expiry" model="ir.cron">
+        <field name="name">Check Certification Expiry</field>
+        <field name="model_id" ref="model_hr_employee_certification"/>
+        <field name="state">code</field>
+        <field name="code">
+model.search([]).filtered(lambda c: c.expiry_date and c.expiry_date &lt; fields.Date.today())
+        </field>
+        <field name="active">True</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

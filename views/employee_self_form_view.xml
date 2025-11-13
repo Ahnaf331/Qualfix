@@ -1,0 +1,29 @@
+<odoo>
+  <record id="view_employee_self_form" model="ir.ui.view">
+    <field name="name">employee.self.form</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+
+      <!-- Make job and department read-only for all employees -->
+      <xpath expr="//field[@name='job_id']" position="attributes">
+        <attribute name="readonly">1</attribute>
+      </xpath>
+
+      <xpath expr="//field[@name='department_id']" position="attributes">
+        <attribute name="readonly">1</attribute>
+      </xpath>
+
+      <!-- Add editable contact section at the bottom -->
+      <xpath expr="//sheet" position="inside">
+        <group string="Personal Contact Info (Self Editable)">
+          <field name="work_email"/>
+          <field name="work_phone"/>
+          <field name="address_home_id"/>
+          <field name="emergency_contact"/>
+        </group>
+      </xpath>
+
+    </field>
+  </record>
+</odoo>

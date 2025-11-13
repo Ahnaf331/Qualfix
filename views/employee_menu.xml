@@ -1,0 +1,17 @@
+<odoo>
+    <menuitem id="menu_my_profile_root"
+              name="My Profile"
+              parent="hr.menu_hr_root"
+              action="action_my_profile"
+              sequence="99"
+              groups="base.group_user"/>
+
+    <record id="action_my_profile" model="ir.actions.act_window">
+        <field name="name">My Profile</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="employee_custom.view_employee_self_form"/>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="target">current</field>
+    </record>
+</odoo>
